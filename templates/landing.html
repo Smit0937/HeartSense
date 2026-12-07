@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction - AI-Powered Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <div class="logo-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <span class="brand-name">HeartSense AI</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+                
+            </ul>
+            
+            <div class="navbar-actions">
+                <a href="/login" class="btn-signin">Sign In</a>
+                <a href="/signup" class="btn-getstarted">Get Started</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section" id="home">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="fas fa-brain"></i> Explainable AI · Heart Disease Risk
+            <span class="badge-dot"></span>
+        </div>
+        
+        <h1 class="hero-title">
+            Understand Your Heart<br>
+            <span class="highlight">Before It Speaks</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            AI-powered heart disease risk assessment that tells you not just your risk<br>
+            — but <em>exactly what's driving it</em>, explained in plain language.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="/signup" class="btn-primary-hero">
+                Start Free Assessment <i class="fas fa-arrow-right"></i>
+            </a>
+            
+        </div>
+        
+        <div class="hero-features">
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i> No credit card required
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-brain"></i> Real AI explainability
+            </div>
+        </div>
+    </div>
+    
+    <!-- Decorative heartbeat line -->
+    <div class="heartbeat-line">
+        <svg viewBox="0 0 1200 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 50 L300 50 L330 30 L360 70 L390 40 L420 50 L1200 50" stroke="rgba(59, 130, 246, 0.2)" stroke-width="2" fill="none"/>
+        </svg>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+    <div class="container">
+        <div class="section-badge">Everything Included</div>
+        
+        <h2 class="section-title">Built for Real Clinical Insight</h2>
+        
+        <p class="section-subtitle">
+             Its Not just a risk score — HeartSenseAI explains <em>why</em> using real SHAP values.<br>
+            
+        </p>
+        
+        <div class="row g-4 mt-5">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Explainable AI</h3>
+                    <p>Every prediction comes with real SHAP-based feature attribution — you see exactly which factors are influencing your risk score.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon purple">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Clinically Validated</h3>
+                    <p>Our model is trained on real patient data from a major cardiology research dataset.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon cyan">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Professional Reports</h3>
+                    <p>Download detailed PDF reports with risk analysis, factor breakdowns, and personalized recommendations for your healthcare provider.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon dark-blue">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Private</h3>
+                    <p>Encrypted Password , and zero data sharing. Your health information stays yours.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon light-blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Health Dashboard</h3>
+                    <p>Track risk trends over time, compare assessments, and visualize how lifestyle changes affect your score.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon purple-light">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Analysis</h3>
+                    <p>Get your Heart Disease risk prediction and detailed AI explanation within seconds of submitting your data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPLAINABILITY SECTION -->
+<section class="explainability-section" id="how-it-works">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="section-badge dark">Transparent AI</div>
+                
+                <h2 class="section-title-dark">
+                    Not a Black Box.<br>
+                    <span class="highlight-blue">Every Prediction Explained.</span>
+                </h2>
+                
+                <p class="section-text-dark">
+                     We use SHAP decomposition — showing you in plain language how each clinical factor contributes to your personal risk score.
+                </p>
+                
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Per-patient feature attribution, not generic averages
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Clinical factors ranked by actual impact magnitude
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Protective and risk-elevating factors clearly separated
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        No placeholder values — computed from real model weights
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="shap-demo-card">
+                    <div class="shap-header">
+                        <span>SHAP FEATURE IMPACT</span>
+                    </div>
+                    <div class="shap-bars">
+                        <div class="shap-bar">
+                            <span class="bar-label">Thalassemia Type</span>
+                            <div class="bar-wrapper">
+                                <div class="bar risk" style="width: 85%;">
+                                    <span class="bar-value">+0.82</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">Major Vessels</span>
+                            <div class="bar-wrapper">
+                                <div class="bar risk" style="width: 78%;">
+                                    <span class="bar-value">+0.78</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">ST Segment Slope</span>
+                            <div class="bar-wrapper">
+                                <div class="bar risk" style="width: 72%;">
+                                    <span class="bar-value">+0.62</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">ST Depression</span>
+                            <div class="bar-wrapper">
+                                <div class="bar risk" style="width: 65%;">
+                                    <span class="bar-value">+0.47</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">Max Heart Rate</span>
+                            <div class="bar-wrapper">
+                                <div class="bar protective" style="width: 55%;">
+                                    <span class="bar-value">-0.51</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">Exercise Angina</span>
+                            <div class="bar-wrapper">
+                                <div class="bar protective" style="width: 45%;">
+                                    <span class="bar-value">-0.35</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shap-bar">
+                            <span class="bar-label">Age</span>
+                            <div class="bar-wrapper">
+                                <div class="bar protective" style="width: 38%;">
+                                    <span class="bar-value">-0.18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shap-legend">
+                        <span><span class="legend-dot risk"></span> Increases Risk</span>
+                        <span><span class="legend-dot protective"></span> Protective</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title">Ready to Understand Your Heart Health?</h2>
+        <p class="cta-subtitle">Use Our AI-powered risk assessment</p>
+        
+        <div class="cta-actions">
+            <a href="/signup" class="btn-cta-primary">
+                Get Started Free <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="/login" class="btn-cta-secondary">
+                Already have an account? Sign in
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="footer-brand">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <span class="brand-name">HeartSenseAI</span>
+                </div>
+                <p class="footer-tagline">"Your Health, Our Priority"</p>
+                <p class="footer-text">Explainable Cardiovascular Risk Assessment</p>
+            </div>
+            
+            <div class="col-md-4">
+                <h6 class="footer-title">Quick Links</h6>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/signup">Assessment</a></li>
+                    
+                </ul>
+            </div>
+            
+            
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2026 HeartSense AI — Explainable Heart Disease Risk Assessment</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+</script>
+
+</body>
+</html>

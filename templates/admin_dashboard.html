@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body class="dashboard-bg">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand">
+        {{ greeting }}, <strong>Admin</strong> 👋
+    </span>
+    <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+</nav>
+
+<div class="container-fluid px-4 mt-4">
+
+    <!-- Welcome Card -->
+    <div class="welcome-card animate-fadeIn">
+        <div class="welcome-content">
+            <h3>Welcome to Admin Dashboard</h3>
+            <p>Monitor and manage heart disease predictions</p>
+        </div>
+        <div class="welcome-icon">
+            <i class="fas fa-chart-line"></i>
+        </div>
+    </div>
+
+    <!-- KPI ROW -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="kpi dark animate-slideUp" style="animation-delay: 0.1s;">
+                <div class="kpi-header">
+                    <span>Total Predictions</span>
+                    <span class="kpi-icon pulse">📊</span>
+                </div>
+                <h3 class="count-up" data-target="{{ total_predictions }}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi warning animate-slideUp" style="animation-delay: 0.2s;">
+                <div class="kpi-header">
+                    <span>High Risk Cases</span>
+                    <span class="kpi-icon pulse">⚠️</span>
+                </div>
+                <h3 class="count-up" data-target="{{ high_risk }}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi success animate-slideUp" style="animation-delay: 0.3s;">
+                <div class="kpi-header">
+                    <span>Predictions Today</span>
+                    <span class="kpi-icon pulse">📅</span>
+                </div>
+                <h3 class="count-up" data-target="{{ today_predictions }}">0</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="kpi info animate-slideUp" style="animation-delay: 0.4s;">
+                <div class="kpi-header">
+                    <span>Total Users</span>
+                    <span class="kpi-icon pulse">👥</span>
+                </div>
+                <h3 class="count-up" data-target="{{ total_users }}">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions animate-fadeIn" style="animation-delay: 0.5s;">
+        <a href="/admin/predict" class="action-card blue">
+            <div class="action-icon-wrapper">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="action-text">
+                <h5>Add Patient & Predict</h5>
+                <p>Create new prediction</p>
+            </div>
+        </a>
+        <a href="/history" class="action-card gray">
+            <div class="action-icon-wrapper">
+                <i class="fas fa-file-medical"></i>
+            </div>
+            <div class="action-text">
+                <h5>View All Predictions</h5>
+                <p>See complete history</p>
+            </div>
+        </a>
+        <a href="/admin/analytics" class="action-card green">
+            <div class="action-icon-wrapper">
+                <i class="fas fa-chart-bar"></i>
+            </div>
+            <div class="action-text">
+                <h5>View Analytics</h5>
+                <p>Power BI Dashboard</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Stats Summary -->
+    <div class="row g-3 mt-4 animate-fadeIn" style="animation-delay: 0.6s;">
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="info-icon blue">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="info-content">
+                    <h6>System Status</h6>
+                    <p class="status-badge active">● Active & Running</p>
+                    <small>Last updated: Just now</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-card">
+                <div class="info-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="info-content">
+                    <h6>Model Accuracy</h6>
+                    <p class="status-badge success">● 86% Accurate</p>
+                    <small>Based on latest predictions</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Count up animation
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.count-up');
+    
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.floor(current);
+            }
+        }, 16);
+    });
+});
+</script>
+
+</body>
+</html>

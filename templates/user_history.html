@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='user_history.css') }}">
+</head>
+<body class="dashboard-bg">
+
+<!-- Floating Animated Shapes -->
+<div class="floating-shape shape-1"></div>
+<div class="floating-shape shape-2"></div>
+<div class="floating-shape shape-3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand">
+        {{ greeting }}, <strong>{{ username }}</strong> 👋
+    </span>
+    <a href="/user" class="btn btn-light btn-sm">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+
+    <!-- Header Card -->
+    <div class="history-header animate-fadeIn">
+        <div class="header-content">
+            <div class="icon-wrapper">
+                <i class="fas fa-history rotating-icon"></i>
+            </div>
+            <div>
+                <h3>Your Prediction History</h3>
+                <p>Track and review your heart health predictions</p>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat-item pulse-animation">
+                <span class="stat-number count-up" data-target="{{ records|length }}">0</span>
+                <span class="stat-label">Total Records</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Card -->
+    <div class="history-card animate-slideUp">
+
+        <!-- Header -->
+        <div class="card-header-custom">
+            <h4><i class="fas fa-chart-bar"></i> Prediction History</h4>
+        </div>
+
+        <!-- Table -->
+        <div class="card-body-custom">
+            
+            {% if records %}
+            <div class="table-responsive">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-user"></i> Age</th>
+                            <th><i class="fas fa-heartbeat pulse-icon"></i> Cholesterol</th>
+                            <th><i class="fas fa-diagnoses"></i> Prediction</th>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for row in records %}
+                    <tr class="table-row-animate">
+                        <td>
+                            <div class="age-badge">
+                                <i class="fas fa-user-circle"></i>
+                                <strong>{{ row.age }}</strong>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="chol-value">{{ row.chol }} mg/dL</span>
+                        </td>
+                        <td>
+                            {% if row.prediction == 1 %}
+                                <span class="badge-danger wave-animation">
+                                    <i class="fas fa-exclamation-circle"></i> Heart Disease
+                                </span>
+                            {% else %}
+                                <span class="badge-success wave-animation">
+                                    <i class="fas fa-check-circle"></i> No Disease
+                                </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="date-value">
+                                <i class="fas fa-clock"></i> {{ row.created_at }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon bounce-animation">
+                    <i class="fas fa-inbox"></i>
+                </div>
+                <h5>No Predictions Yet</h5>
+                <p>Start by creating your first heart disease prediction</p>
+                <a href="/user/predict" class="btn-primary-custom">
+                    <i class="fas fa-plus-circle"></i> New Prediction
+                </a>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-3 mt-4 animate-fadeIn" style="animation-delay: 0.4s;">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon green shake-hover">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h6>Privacy Protected</h6>
+                    <p>Your data is secure</p>
+                </div>
+                <div class="card-glow green-glow"></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon blue rotate-hover">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h6>Real-time Updates</h6>
+                    <p>Instant predictions</p>
+                </div>
+                <div class="card-glow blue-glow"></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon purple pulse-hover">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <h6>Track Progress</h6>
+                    <p>Monitor your health</p>
+                </div>
+                <div class="card-glow purple-glow"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Count up animation
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.count-up');
+    
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.floor(current);
+            }
+        }, 16);
+    });
+});
+</script>
+
+</body>
+</html>
